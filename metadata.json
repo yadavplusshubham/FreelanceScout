@@ -1,0 +1,7 @@
+{
+  "name": "Freelance Scout",
+  "description": "A powerful lead discovery tool for freelancers to find businesses in need of their specific services using real-time Google Maps data.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
