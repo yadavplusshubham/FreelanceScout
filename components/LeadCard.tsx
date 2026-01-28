@@ -25,9 +25,10 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, onShortlist, isShortlisted })
         </div>
         <button
           onClick={() => onShortlist(lead)}
+          aria-label={isShortlisted ? `Remove ${lead.name} from shortlist` : `Shortlist ${lead.name}`}
           className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-200 ${
-            isShortlisted 
-              ? 'bg-blue-600 text-white shadow-lg shadow-blue-200 dark:shadow-blue-500/20' 
+            isShortlisted
+              ? 'bg-blue-600 text-white shadow-lg shadow-blue-200 dark:shadow-blue-500/20'
               : 'bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300'
           }`}
         >
