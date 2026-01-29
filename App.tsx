@@ -383,6 +383,7 @@ const App: React.FC = () => {
       <div className="fixed bottom-8 right-8 z-[100]">
         <button
           onClick={toggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           className="w-14 h-14 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/10 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden"
         >
           <div className="relative w-6 h-6">
