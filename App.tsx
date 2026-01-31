@@ -216,6 +216,7 @@ const App: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Service (e.g. Design)"
+                  aria-label="Service (e.g. Design)"
                   className="w-full h-16 pl-14 pr-6 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border-none text-slate-900 dark:text-white font-semibold focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-800 transition-all outline-none text-lg"
                   value={search.service}
                   onChange={(e) => setSearch(prev => ({ ...prev, service: e.target.value }))}
@@ -231,6 +232,7 @@ const App: React.FC = () => {
                 <input
                   type="text"
                   placeholder="City, State"
+                  aria-label="City, State"
                   className="w-full h-16 pl-14 pr-6 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border-none text-slate-900 dark:text-white font-semibold focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-800 transition-all outline-none text-lg"
                   value={search.location}
                   onChange={(e) => setSearch(prev => ({ ...prev, location: e.target.value }))}
@@ -338,6 +340,7 @@ const App: React.FC = () => {
                           <button
                             onClick={() => toggleShortlist(lead)}
                             className="text-slate-200 dark:text-slate-700 hover:text-red-500 transition-colors shrink-0"
+                            aria-label={`Remove ${lead.name} from shortlist`}
                           >
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -383,6 +386,7 @@ const App: React.FC = () => {
       <div className="fixed bottom-8 right-8 z-[100]">
         <button
           onClick={toggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           className="w-14 h-14 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/10 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden"
         >
           <div className="relative w-6 h-6">
