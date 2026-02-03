@@ -384,6 +384,7 @@ const App: React.FC = () => {
         <button
           onClick={toggleTheme}
           className="w-14 h-14 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/10 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden"
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
         >
           <div className="relative w-6 h-6">
              <svg 
