@@ -208,12 +208,14 @@ const App: React.FC = () => {
           <div className="max-w-5xl mx-auto">
             <form onSubmit={handleSearch} className="bg-white dark:bg-slate-900 p-3 rounded-[2rem] shadow-2xl shadow-slate-200/60 dark:shadow-2xl dark:shadow-black/50 border border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-3">
               <div className="md:col-span-5 relative">
+                <label htmlFor="service-search" className="sr-only">Service (e.g. Design)</label>
                 <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
                   <svg className="h-5 w-5 text-slate-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <input
+                  id="service-search"
                   type="text"
                   placeholder="Service (e.g. Design)"
                   className="w-full h-16 pl-14 pr-6 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border-none text-slate-900 dark:text-white font-semibold focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-800 transition-all outline-none text-lg"
@@ -223,12 +225,14 @@ const App: React.FC = () => {
                 />
               </div>
               <div className="md:col-span-4 relative">
+                <label htmlFor="location-search" className="sr-only">City, State</label>
                 <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
                   <svg className="h-5 w-5 text-slate-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   </svg>
                 </div>
                 <input
+                  id="location-search"
                   type="text"
                   placeholder="City, State"
                   className="w-full h-16 pl-14 pr-6 bg-slate-50/50 dark:bg-slate-800/50 rounded-2xl border-none text-slate-900 dark:text-white font-semibold focus:ring-2 focus:ring-blue-600 focus:bg-white dark:focus:bg-slate-800 transition-all outline-none text-lg"
@@ -337,6 +341,7 @@ const App: React.FC = () => {
                           </div>
                           <button
                             onClick={() => toggleShortlist(lead)}
+                            aria-label={`Remove ${lead.name} from shortlist`}
                             className="text-slate-200 dark:text-slate-700 hover:text-red-500 transition-colors shrink-0"
                           >
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -383,6 +388,7 @@ const App: React.FC = () => {
       <div className="fixed bottom-8 right-8 z-[100]">
         <button
           onClick={toggleTheme}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           className="w-14 h-14 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center shadow-2xl shadow-blue-500/10 hover:scale-110 active:scale-95 transition-all duration-300 group overflow-hidden"
         >
           <div className="relative w-6 h-6">
