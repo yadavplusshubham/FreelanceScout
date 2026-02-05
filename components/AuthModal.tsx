@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -13,6 +13,20 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+
+  useEffect(() => {
+    if (isOpen) setMode(initialMode);
+  }, [isOpen, initialMode]);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) {
+      window.addEventListener('keydown', handleEscape);
+    }
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -32,7 +46,21 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
         className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm transition-opacity" 
         onClick={onClose}
       />
-      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all transform animate-in fade-in zoom-in duration-300">
+      <div
+        className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all transform animate-in fade-in zoom-in duration-300"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <button
+          onClick={onClose}
+          className="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors z-10"
+          aria-label="Close modal"
+        >
+          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
         <div className="p-10">
           <div className="flex justify-center mb-8">
             <div className="w-12 h-12 bg-slate-950 dark:bg-white rounded-2xl flex items-center justify-center overflow-hidden">
@@ -40,7 +68,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
             </div>
           </div>
           
-          <h2 className="text-3xl font-[800] text-center text-slate-950 dark:text-white mb-2 tracking-tight">
+          <h2 id="modal-title" className="text-3xl font-[800] text-center text-slate-950 dark:text-white mb-2 tracking-tight">
             {mode === 'login' ? 'Welcome back' : 'Get started'}
           </h2>
           <p className="text-center text-slate-500 dark:text-slate-400 text-sm font-medium mb-8">
@@ -50,8 +78,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'signup' && (
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Full Name</label>
+                <label htmlFor="full-name" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Full Name</label>
                 <input
+                  id="full-name"
                   type="text"
                   required
                   placeholder="Jane Cooper"
@@ -62,8 +91,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
               </div>
             )}
             <div>
-              <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Email Address</label>
+              <label htmlFor="email" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Email Address</label>
               <input
+                id="email"
                 type="email"
                 required
                 placeholder="name@company.com"
@@ -73,8 +103,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onAuthSuccess, i
               />
             </div>
             <div>
-              <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Password</label>
+              <label htmlFor="password" className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1.5 ml-1">Password</label>
               <input
+                id="password"
                 type="password"
                 required
                 placeholder="••••••••"
